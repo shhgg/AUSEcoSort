@@ -23,3 +23,24 @@ The project will we use pretraining model to prepare the model on how to work an
 - To ensure that the model is trained with our targetted classes, we will need to "clean" and remove all unreliable images / files from the dataset. But in our specific dataset we have 0 items removed, which means all images/files are what we actually need.
 
 **Step 4**
+The dataset is now split into training -70%, Validation - 15%, and testing - 15%. The purpose of this is to train the model fairly by first studying all the possible images, then monitor the performance of the training, and finally test the training. This is a good approach to avoid the model memorizing any images which would then have an effect when giving other random pictures. so the next few cells is where we train the model with the imges of the dataset.
+
+**Step 5**
+We then used a training helper for the model for early stopping, so once the model is fully trained and no new training is being done, the model would stop early. The maximum training epoch was set for 15, but with the training helper it stopped after 8 epochs as the validation accuracy is no longer improving
+We have then recived the outputs of the graphs and showed the difference between the Accuracy and loss of training and validation.
+
+**Step 6**
+After training the model, the performance of each model is evaluated using several metrics to measure the accuracy of classifying the plastic and aluminium images. We then get the output of different metric values like Accuracy, Precision, Recall, and F1-Score
+
+**Step 7**
+We then combined both MobileNetV2 and ResNet50 to imrove the performance, so instead of relying in only 1 model we have combined the two to get a better final predicitoon.
+
+**Step 8**
+As for the Ablation Studies, the purpose is to detemine which component actually improves the result of the training, instead of only reporting it with 1 model.
+
+**Step 9**
+Finally, summarizing up we compared all the experimental results both in a table and bar chat
+
+**Step 10**
+We finally save the models and perform a demo to test both models, and see if the model as working as it should. 
+We have used an interactive interface using Gradio. When running the cell it will then ask for the user to input images and the model will verify wether the picture is classified as plastic bottle or aluminium can.
